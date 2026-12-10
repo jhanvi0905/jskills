@@ -1,6 +1,6 @@
 ---
 name: record-decision
-description: "Write the one full record of a decision, with an ID that the design doc, tests, commits and PRs cite. Use when /propose or /decide-at-boundary settles a choice that is hard to reverse, surprising, or a real trade-off."
+description: "Writes the one full record of a decision, with an ID that the design doc, tests, commits and PRs cite. Use when /propose or /decide-at-boundary settles a choice that is hard to reverse, surprising, or a real trade-off."
 disable-model-invocation: true
 ---
 

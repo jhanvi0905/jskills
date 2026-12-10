@@ -6,9 +6,11 @@ disable-model-invocation: true
 
 # Maps
 
-A map holds what an expert knows about one kind of system. It has no steps: `/propose`, `/decide-at-boundary` and `/diagnose` run it. Cards load one at a time, when their decision is being worked.
+A map holds what an expert knows about one kind of system. It has no steps: `/propose`, `/decide-at-boundary` and `/diagnose` run it. They open a map's `index.md` directly, and the index links each card directly, so a card is always one step from the file that names it. Cards load one at a time, when their decision is being worked.
 
-## Index
+This file is for writing and maintaining maps. When a map is ready, add it to the table in `../propose/SKILL.md`.
+
+## Maps
 
 | Map | Use when | Kind |
 |---|---|---|

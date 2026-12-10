@@ -1,6 +1,6 @@
 ---
 name: encode-decisions
-description: "Turn recorded decisions into structure the next agent can't undo by accident: seams, types, config, guards, lint and tests, each seen failing for the right reason and citing its record ID. Use after /record-decision."
+description: "Turns recorded decisions into structure the next agent can't undo by accident: seams, types, config, guards, lint and tests, each seen failing for the right reason and citing its record ID. Use after /record-decision."
 disable-model-invocation: true
 ---
 

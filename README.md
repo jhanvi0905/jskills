@@ -31,10 +31,10 @@ Four groups. The folder is flat, one folder per skill, because that is what Clau
 | Skill | Status | Use it when | Leaves behind |
 |---|---|---|---|
 | [`/propose`](skills/propose/SKILL.md) | built | Starting any change bigger than a small fix. Agrees the direction and settles only what the first slice can't start without. Everything else gets a default and the trigger that would reopen it. | `docs/design/<slug>.md` |
-| [`/plan-stages`](skills/plan-stages/SKILL.md) | built | The direction is agreed. Cuts the next two or three thin slices, each with acceptance criteria that fail today. | Slices with `WHEN ... THE SYSTEM SHALL ...` criteria |
-| [`/build-stage`](skills/build-stage/SKILL.md) | built | Building one slice inside a brief you approve: its criteria, the decisions it must respect, the files it may touch and a size budget. Tests first, and it stops at anything outside the brief. | Code and tests, a slice report (what passed, size, what needs your eyes), an updated one-page `docs/shape.md`, and `status.md` for the next session |
+| [`/plan-slices`](skills/plan-slices/SKILL.md) | built | The direction is agreed. Cuts the next two or three thin slices, each with acceptance criteria that fail today. | Slices with `WHEN ... THE SYSTEM SHALL ...` criteria |
+| [`/build-slice`](skills/build-slice/SKILL.md) | built | Building one slice inside a brief you approve: its criteria, the decisions it must respect, the files it may touch and a size budget. Tests first, and it stops at anything outside the brief. | Code and tests, a slice report (what passed, size, what needs your eyes), an updated one-page `docs/shape.md`, and `status.md` for the next session |
 | [`/decide-at-boundary`](skills/decide-at-boundary/SKILL.md) | built | The build reaches something new: a default's trigger fired, a second agent, a new store, or a number that says an earlier choice was wrong. Won't reopen anything without evidence. | A new or superseding record |
-| [`/prove-it`](skills/prove-it/SKILL.md) | built | Showing the slice works on the real path, not by the agent's say-so. `/build-stage` runs it before you review; you can also run it on any claim. Each claim is VERIFIED, NOT VERIFIED or INCONCLUSIVE, and inconclusive is not a pass. | An evidence file per claim, a Proof table in the slice report, and `docs/verify/<feature>.md` so the next run knows how to drive it |
+| [`/prove-it`](skills/prove-it/SKILL.md) | built | Showing the slice works on the real path, not by the agent's say-so. `/build-slice` runs it before you review; you can also run it on any claim. Each claim is VERIFIED, NOT VERIFIED or INCONCLUSIVE, and inconclusive is not a pass. | An evidence file per claim, a Proof table in the slice report, and `docs/verify/<feature>.md` so the next run knows how to drive it |
 | `/fresh-review` | planned | Reviewing the change in a new session against its spec, the repo's standards and its decision records. | Review findings |
 | `/open-pr` | planned | Opening the PR: why, what changed, the decision IDs it carries, the evidence, the blast radius. Never merges. | The PR |
 
@@ -64,11 +64,11 @@ them on its own.
 
 `/propose` restates the change and waits for you to confirm. It sorts the decisions into the few it needs now (anything that sends or pays is hard to undo, so approvals are one), the defaults it takes with their triggers ("single agent until one context can't hold the work"), and the fixed constraints. It asks about the first list one question at a time, each with a recommended answer. Each settled decision becomes a record, and `/encode-decisions` turns it into a test named after it.
 
-`/plan-stages` then picks the thinnest real path: read the payables, forecast, show the shortfall. You build that, and the next decision gets made when the build reaches it.
+`/plan-slices` then picks the thinnest real path: read the payables, forecast, show the shortfall. You build that, and the next decision gets made when the build reaches it.
 
 ## Where it stands
 
-The first five skills were tested once, on a cash-flow agent. That run produced a design doc, four decision records and 15 guardrail tests, each seen failing then passing, and no forecasting code, because nothing built the slice. `/build-stage` and `/prove-it` were written for that gap and haven't been run yet. Next is `/open-pr`, then the router.
+The first five skills were tested once, on a cash-flow agent. That run produced a design doc, four decision records and 15 guardrail tests, each seen failing then passing, and no forecasting code, because nothing built the slice. `/build-slice` and `/prove-it` were written for that gap and haven't been run yet. Next is `/open-pr`, then the router.
 
 All skills run only when you type them. One typed skill can't call another, so for now, where a skill hands off, you type the next one.
 
