@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Reject commit messages that credit an AI tool as author or co-author.
+if grep -qiE 'co-authored-by:.*(claude|anthropic|noreply@anthropic|openai|copilot|cursor)|generated (with|by) .*(claude|ai)|🤖' "$1"; then
+  echo "commit-msg: AI attribution found in the message. Remove it and commit again." >&2
+  exit 1
+fi
